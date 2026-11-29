@@ -1098,3 +1098,33 @@ kbd {
   .league-badge { width: 48px; height: 48px; font-size: 22px; }
   .league-hero-copy h2 { font-size: 22px; }
 }
+
+/* ---------- ranks visual: badges instead of words ---------- */
+.visual-hero { display: flex; align-items: center; gap: 20px; padding: 22px 20px; border-bottom: 3px solid var(--league); }
+.visual-hero-main { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.visual-hero-main strong { font-family: 'Space Grotesk', sans-serif; font-size: 32px; line-height: 1; color: var(--league); }
+.visual-hero-main span { font-family: 'JetBrains Mono', monospace; font-size: 26px; }
+.visual-next { display: flex; align-items: center; gap: 8px; opacity: .55; }
+.visual-next span { font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+.league-progress { padding: 16px 20px 0; }
+.visual-ladder .ladder-step { gap: 8px; padding: 16px 4px; }
+.visual-ladder .ladder-step > span { font-family: 'JetBrains Mono', monospace; font-size: 9px; }
+.visual-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.visual-stats div { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; border-right: 1px solid var(--line); }
+.visual-stats div:last-child { border-right: 0; }
+.visual-stats span { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent); }
+.visual-stats strong { font-family: 'JetBrains Mono', monospace; font-size: 18px; }
+.visual-board { padding-bottom: 8px; }
+.board-row {
+  display: grid; grid-template-columns: 26px 34px 1fr 60px; gap: 12px; align-items: center;
+  padding: 10px 20px; border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 12px;
+}
+.board-place { color: var(--sub); }
+.board-rating { text-align: right; }
+
+@media (max-width: 640px) {
+  .visual-stats { grid-template-columns: 1fr 1fr; }
+  .board-row { padding: 10px 12px; }
+  .visual-hero-main strong { font-size: 24px; }
+  .visual-hero-main span { font-size: 20px; }
+}
