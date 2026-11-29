@@ -10,7 +10,7 @@ export type Theme = {
 }
 
 export const THEMES: Theme[] = [
-  { id: 'serika', label: 'Serika Dark', bg: '#0b0d10', surface: '#14171c', text: '#e8eaed', sub: '#7f8491', accent: '#e2b714', line: '#24282f' },
+  { id: 'serika', label: 'Midnight Ice', bg: '#080c12', surface: '#101722', text: '#e8f1f5', sub: '#7f8fa3', accent: '#5eead4', line: '#25313d' },
   { id: 'carbon', label: 'Carbon Lime', bg: '#090c0a', surface: '#141914', text: '#eaf3e0', sub: '#7d8a75', accent: '#b8f24a', line: '#253025' },
   { id: 'nord', label: 'Nord Frost', bg: '#0e1117', surface: '#171c24', text: '#d8dee9', sub: '#7b88a0', accent: '#88c0d0', line: '#2a313d' },
   { id: 'dracula', label: 'Dracula', bg: '#12131d', surface: '#1c1e2b', text: '#f8f8f2', sub: '#8c8fa8', accent: '#ff79c6', line: '#2e3042' },

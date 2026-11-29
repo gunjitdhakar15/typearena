@@ -34,6 +34,7 @@ related:
 | 2026-11-29 | Open on a **landing page**, not the typing test | User said the first screen looked like a bad Monkeytype copy; the competitive layer needs to be visible immediately | Keeping the bare test as the home screen |
 | 2026-11-29 | Wrap the solo test in a **framed stage** with progress bar | Same typing engine, distinct game feel; minimal change | Full visual redesign of the typing engine |
 | 2026-11-30 | Rebuild landing v3 from **Pinterest esports/gaming design research**: condensed type, single accent, ticker, angled live-feed panel, HUD stat strip | User said v2 still looked like a generic AI-generated site | Keeping the hero + three feature cards layout |
+| 2026-11-30 | Landing v4: **minimal layout, ice/cyan palette, Space Grotesk**, and a cursor-revealed glowing keyboard background | User said v3 was still cluttered and the amber/condensed direction was wrong | Condensed esports poster look with multiple stat strips |
 
 ## How to add a decision
 
