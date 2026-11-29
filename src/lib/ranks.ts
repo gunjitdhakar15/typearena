@@ -6,15 +6,15 @@ export type Rank = {
   min: number
 }
 
-// Rating thresholds. Names and colours mirror the solo WPM tiers in typing.ts
-// so the two systems look like one game.
+// Duolingo-style leagues. Names and colours are shared by the Worker and the UI
+// so badges in the arena, header and leaderboard always agree.
 export const RANKS: Rank[] = [
-  { key: 'rookie', label: 'Rookie', color: '#87909f', icon: '◇', min: 0 },
+  { key: 'bronze', label: 'Bronze', color: '#d0874f', icon: '◇', min: 0 },
   { key: 'silver', label: 'Silver', color: '#cbd5e1', icon: '◈', min: 800 },
   { key: 'gold', label: 'Gold', color: '#f5c451', icon: '★', min: 1000 },
-  { key: 'master', label: 'Master', color: '#4fd1c5', icon: '✦', min: 1200 },
-  { key: 'diamond', label: 'Diamond', color: '#a78bfa', icon: '◆', min: 1400 },
-  { key: 'legend', label: 'Legend', color: '#ff6b9d', icon: '♛', min: 1600 },
+  { key: 'sapphire', label: 'Sapphire', color: '#60a5fa', icon: '✦', min: 1200 },
+  { key: 'ruby', label: 'Ruby', color: '#fb7185', icon: '◆', min: 1400 },
+  { key: 'diamond', label: 'Diamond', color: '#a78bfa', icon: '♛', min: 1600 },
 ]
 
 export function getRank(rating: number): Rank {

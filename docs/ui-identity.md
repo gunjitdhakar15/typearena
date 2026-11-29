@@ -124,6 +124,16 @@ Bugs fixed during verification:
 
 `npm run build` passed and all screens were re-checked in the browser.
 
+## Ranks v2 — Duolingo-style leagues
+
+Gunjit asked for the ranks screen to be more like Duolingo. He chose **League ladder** + **playful but dark** colours.
+
+- Renamed the six rating tiers in `src/lib/ranks.ts` to leagues: **Bronze / Silver / Gold / Sapphire / Ruby / Diamond**, each with its own color. Thresholds unchanged (0 / 800 / 1000 / 1200 / 1400 / 1600), so no rating migration was needed. Worker, header chips, arena and leaderboard all use the same shared data.
+- Profile panel now has: a league hero with a colored round badge and top border, progress label (`200 TO SAPPHIRE`), a six-step ladder with a connector line (reached leagues filled, current league marked `YOU`), compact stat cells, and a leaderboard table whose League column is color-coded.
+- Dark base kept; color comes only from league badges, borders and progress. See [league-ranks.png](league-ranks.png) and updated [arena-gamification.md](arena-gamification.md).
+
+`npm run build` passed and the panel was visually checked in the browser.
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.

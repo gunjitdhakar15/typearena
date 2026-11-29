@@ -1051,3 +1051,50 @@ kbd {
 .test-stage .words { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.7; }
 .profile-stats div { border-radius: 0; }
 .arena-error { color: var(--sub); border-color: var(--line); background: var(--dim); }
+
+/* ---------- ranks: Duolingo-style league ladder (dark + league colors) ---------- */
+.profile-panel { width: min(780px, calc(100% - 32px)); }
+.league-hero {
+  display: flex; align-items: center; gap: 18px; padding: 24px 20px;
+  border-bottom: 1px solid var(--line); border-top: 3px solid var(--league);
+}
+.league-badge {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--league); color: var(--bg); font-size: 30px;
+}
+.league-hero-copy { display: flex; flex-direction: column; gap: 3px; }
+.league-hero-copy > span { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .12em; color: var(--sub); }
+.league-hero-copy h2 { font-family: 'Space Grotesk', sans-serif; font-size: 28px; margin: 0; color: var(--league); }
+.league-rating { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; font-family: 'JetBrains Mono', monospace; }
+.league-rating strong { font-size: 30px; }
+.league-rating span { font-size: 9px; color: var(--sub); }
+.league-progress { padding: 18px 20px 0; }
+
+.league-ladder {
+  position: relative; display: grid; grid-template-columns: repeat(6, 1fr);
+  margin: 24px 20px; border: 1px solid var(--line);
+}
+.league-ladder::before { content: ''; position: absolute; left: 8%; right: 8%; top: 27px; height: 1px; background: var(--line); }
+.ladder-step {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  gap: 6px; padding: 14px 4px; text-align: center; opacity: .45;
+}
+.ladder-step.reached { opacity: 1; }
+.ladder-step.current { background: var(--dim); }
+.ladder-node {
+  position: relative; z-index: 1; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--league);
+  color: var(--league); background: var(--bg); font-size: 12px;
+}
+.ladder-step.reached .ladder-node { background: var(--league); color: var(--bg); }
+.ladder-step.current .ladder-node { box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+.ladder-step strong { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text); }
+.ladder-min { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--sub); }
+.ladder-step em { font-family: 'JetBrains Mono', monospace; font-size: 8px; font-style: normal; color: var(--league); }
+
+@media (max-width: 640px) {
+  .league-ladder { grid-template-columns: repeat(3, 1fr); }
+  .league-ladder::before { display: none; }
+  .league-badge { width: 48px; height: 48px; font-size: 22px; }
+  .league-hero-copy h2 { font-size: 22px; }
+}
