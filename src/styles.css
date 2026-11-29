@@ -556,3 +556,143 @@ kbd {
   .test-stage { padding: 20px 18px; }
   .preview-lane { grid-template-columns: 22px 60px 1fr 60px; gap: 8px; }
 }
+
+/* ---------- full-screen revamp: shared game language ---------- */
+.topbar { background: linear-gradient(180deg, rgba(255,255,255,.015), transparent); }
+.brand-mark { background: rgba(226,183,20,.08); }
+
+.config-bar { background: var(--surface); }
+.config-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .14em; color: var(--sub); text-transform: uppercase; margin-right: 4px; }
+.config-pill { border: 1px solid transparent; }
+.config-pill.active { border-color: rgba(226,183,20,.4); }
+.config-toggle { transition: border-color .15s ease, background .15s ease; }
+.config-toggle:hover { border-color: var(--sub); }
+
+.game-card {
+  position: relative; border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface), var(--bg));
+  padding: 28px 30px; box-shadow: 0 24px 60px rgba(0,0,0,.25);
+}
+.game-card::before { content: ''; position: absolute; left: 0; top: 0; width: 3px; height: 70px; background: var(--accent); border-radius: 14px 0 0 0; }
+.results-screen.game-card, .room-results.game-card { padding-top: 28px; }
+.result-main { border: 1px solid var(--line); border-radius: 10px; padding: 14px 20px; background: var(--dim); }
+.result-main strong { font-size: clamp(64px, 9vw, 104px); }
+.result-side { border-left: 1px solid var(--line); padding-left: 26px; }
+.graph-wrap { border: 1px solid var(--line); border-radius: 10px; padding: 18px; background: var(--dim); }
+.char-stats { border-top: 1px solid var(--line); padding-top: 16px; }
+.reward-strip { border-color: rgba(226,183,20,.35); }
+
+.arena-menu, .room-lobby, .searching-screen {
+  border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface), var(--bg));
+  padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,.22);
+}
+.arena-title h1, .room-results-head h1 { text-shadow: 0 0 32px rgba(226,183,20,.12); }
+.arena-option { transition: transform .15s ease, border-color .15s ease; }
+.arena-option:hover { transform: translateY(-2px); }
+.option-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: var(--dim); border: 1px solid var(--line); }
+.room-code-block { border-style: solid; border-color: rgba(226,183,20,.35); box-shadow: inset 0 0 34px rgba(226,183,20,.03); }
+.room-player { transition: border-color .15s ease; }
+.searching-screen { padding: 70px 30px; }
+.searching-ring { border-width: 3px; box-shadow: 0 0 34px rgba(226,183,20,.12); }
+
+.drawer { background: linear-gradient(180deg, var(--surface), var(--bg)); }
+.drawer-head { border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.drawer-head h2 { margin-top: 6px; }
+.drawer-section { border: 1px solid var(--line); border-radius: 10px; background: var(--dim); padding: 16px; }
+.theme-swatch { min-height: 64px; }
+.toggle-row { border-bottom-color: var(--line); }
+.palette { border-color: rgba(226,183,20,.25); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.palette-head { color: var(--accent); }
+.palette-item:hover { background: rgba(226,183,20,.08); }
+
+.combat-race { box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.lane { background: var(--dim); border-color: var(--line); }
+.lane-self { border-color: rgba(226,183,20,.45); }
+.lane-fill { box-shadow: 0 0 12px rgba(226,183,20,.35); }
+.profile-panel { border-color: rgba(226,183,20,.25); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+
+@media (max-width: 640px) {
+  .game-card, .arena-menu, .room-lobby, .searching-screen { padding: 20px 18px; }
+  .result-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
+  .config-label { display: none; }
+}
+
+/* ---------- landing v3: arcade / esports direction ---------- */
+.home-screen { padding-top: 0; }
+.home-ticker {
+  display: flex; gap: 26px; margin: 0 -28px; padding: 9px 28px;
+  border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .18em; color: var(--sub);
+}
+.home-ticker b { color: var(--accent); }
+.home-hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; padding-top: 46px; }
+.home-copy h1.home-title {
+  font-family: 'Barlow Condensed', 'Space Grotesk', sans-serif;
+  font-size: clamp(76px, 11vw, 160px); font-weight: 800;
+  line-height: .82; letter-spacing: -.01em; text-transform: uppercase;
+  margin: 18px 0 24px;
+}
+.home-copy h1.home-title .home-title-line { display: block; color: var(--text); }
+.home-copy h1.home-title .home-title-accent { color: var(--accent); text-shadow: 0 0 40px rgba(226,183,20,.22); }
+.home-tagline { max-width: 460px; font-size: 15px; line-height: 1.65; color: var(--sub); margin: 0 0 28px; }
+.home-player { margin-top: 30px; }
+.home-player strong { font-size: 20px; }
+
+.home-poster {
+  position: relative; overflow: hidden; padding: 26px 28px 22px;
+  border: 1px solid var(--line); background: linear-gradient(145deg, #191b21, #0b0d10 62%);
+  clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+  box-shadow: 0 30px 70px rgba(0,0,0,.4);
+}
+.poster-halo {
+  position: absolute; width: 340px; height: 340px; right: -90px; top: -120px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(226,183,20,.17), transparent 65%); pointer-events: none;
+}
+.poster-scan {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 4px);
+}
+.poster-head, .poster-lane, .poster-foot { position: relative; z-index: 1; }
+.poster-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 44px; }
+.poster-live { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .14em; color: var(--bad); }
+.poster-vs {
+  position: absolute; right: 26px; top: 42%;
+  font-family: 'Barlow Condensed', sans-serif; font-size: 96px; font-weight: 800; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(226,183,20,.35); pointer-events: none;
+}
+.poster-lane {
+  display: grid; grid-template-columns: 24px 60px 1fr 34px; align-items: center; gap: 10px;
+  padding: 13px 0; border-top: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px;
+}
+.poster-seed { color: var(--sub); font-size: 9px; }
+.poster-name { font-weight: 700; }
+.poster-track { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.poster-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #ffd86b); box-shadow: 0 0 14px rgba(226,183,20,.5); }
+.poster-lane.rival .poster-track i { background: var(--sub); box-shadow: none; }
+.poster-lane strong { text-align: right; color: var(--accent); }
+.poster-lane.rival strong { color: var(--sub); }
+.poster-foot { display: flex; justify-content: space-between; margin-top: 26px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .12em; color: var(--sub); }
+
+.home-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.home-stats div { padding: 22px 18px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.home-stats div:last-child { border-right: 0; }
+.home-stats strong { font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 800; line-height: 1; color: var(--accent); }
+.home-stats span { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .14em; color: var(--sub); }
+.home-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 30px; }
+.home-steps div { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; }
+.home-steps span { grid-row: 1 / 3; font-family: 'Barlow Condensed', sans-serif; font-size: 34px; font-weight: 800; line-height: 1; color: var(--line); }
+.home-steps strong { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; }
+.home-steps p { margin: 6px 0 0; color: var(--sub); font-size: 12px; line-height: 1.6; }
+.home-foot { text-align: left; margin-top: 34px; }
+
+@media (max-width: 920px) {
+  .home-hero { grid-template-columns: 1fr; }
+  .home-poster { max-width: 560px; }
+  .home-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .home-copy h1.home-title { font-size: 68px; }
+  .home-steps { grid-template-columns: 1fr; }
+  .home-ticker { font-size: 8px; gap: 16px; }
+}

@@ -13,7 +13,10 @@ export function History({ results, onClose }: Props) {
     <div className="overlay" onClick={onClose}>
       <aside className="drawer history-drawer" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-head">
-          <h2>History</h2>
+          <div>
+            <span className="section-kicker">// YOUR RECORDS</span>
+            <h2>History</h2>
+          </div>
           <button className="icon-btn" onClick={onClose}>✕</button>
         </div>
 

@@ -31,6 +31,7 @@ export function TypingTest({
   const [elapsed, setElapsed] = useState(0)
   const [running, setRunning] = useState(false)
   const [finished, setFinished] = useState(false)
+  const [frozenTime, setFrozenTime] = useState<number | null>(null)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const wordsWrapRef = useRef<HTMLDivElement>(null)
@@ -60,6 +61,7 @@ export function TypingTest({
     lastCountRef.current = 0
     setTyped('')
     setElapsed(0)
+    setFrozenTime(null)
     setRunning(Boolean(startAt) && !locked)
     setFinished(false)
     window.setTimeout(() => inputRef.current?.focus(), 0)
@@ -92,6 +94,7 @@ export function TypingTest({
     setRunning(false)
     const start = startedAtRef.current ?? Date.now()
     const seconds = Math.max(0.1, (Date.now() - start) / 1000)
+    setFrozenTime(seconds)
     const value = typedRef.current
     const chars = computeCharStats(text, value)
     const wpm = calculateWpm(chars.correct, seconds)
@@ -129,13 +132,13 @@ export function TypingTest({
       timestamp: Date.now(),
       ...(timeUp ? { timedOut: true } : {}),
     }
-    window.setTimeout(() => onFinishRef.current(result), 220)
+    onFinishRef.current(result)
   }
 
   useEffect(() => {
     if (!running || finished) return
     const id = window.setInterval(() => {
-      if (startedAtRef.current === null) return
+      if (finishedRef.current || startedAtRef.current === null) return
       const secs = (Date.now() - startedAtRef.current) / 1000
       setElapsed(secs)
 
@@ -198,13 +201,14 @@ export function TypingTest({
     })
 
     if (config.mode === 'zen' && value.length > text.length - 40) onMoreRef.current?.()
-    if (value.length === text.length) finish()
+    if (value.length >= text.length) finish()
   }
 
   const correctSoFar = typed.split('').reduce((n, ch, i) => n + (ch === text[i] ? 1 : 0), 0)
   const liveWpm = elapsed > 0.4 ? calculateWpm(correctSoFar, elapsed) : 0
   const liveAcc = calculateAccuracy(correctSoFar, typed.length)
-  const timeValue = fixedDuration ? Math.max(0, fixedDuration - elapsed) : elapsed
+  const shownElapsed = frozenTime ?? elapsed
+  const timeValue = fixedDuration ? Math.max(0, fixedDuration - shownElapsed) : shownElapsed
   const timeLabel = fixedDuration ? 'left' : 'time'
   const progress = text.length ? Math.min(100, (typed.length / text.length) * 100) : 0
 

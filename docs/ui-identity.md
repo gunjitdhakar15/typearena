@@ -38,6 +38,50 @@ Keep the minimal dark/amber aesthetic, but make the product feel like a **game a
 
 The socket `error` handler used to force every screen to `arena`. In local dev (no arena server on 5174) this hijacked the landing page. It now only redirects if the player is already in an arena screen.
 
+## Finish-timer fix
+
+Gunjit reported that finishing all words in solo words/quote/custom mode sometimes left the test "still running". I could not reproduce it in automation (words, quote, custom and time expiry all reached Results), so I hardened the finish path:
+
+- `finishedRef.current` is now checked at the top of the 100 ms timer callback, so no late tick can update the clock after finishing.
+- The displayed time is frozen with `frozenTime` when the test finishes; it cannot keep counting.
+- `onFinish` is called immediately instead of after a 220 ms timeout.
+- The completion check uses `>=` rather than `===` so an extra character still finishes the test.
+
+Verified in browser after the change: typing the full passage shows Results immediately.
+
+## All-screen revamp
+
+Gunjit asked for every screen, not just the landing page. Applied one shared visual language:
+
+- **Config bar / header:** control-console feel with `mode` / `value` / `rules` labels, bordered active pills and a subtle top-bar gradient.
+- **Results:** [results-v2.png](results-v2.png) — scorecard panel with accent rail, framed hero number, bordered graph and stats divider. Room results reuse the same card.
+- **Arena:** [arena-v2.png](arena-v2.png) — framed panel, elevated option cards with icon tiles, brighter room-code card.
+- **Searching / room lobby:** same framed panel, thicker spinner with glow.
+- **Settings / History drawers:** section cards, kicker labels in the header, larger theme swatches.
+- **Command palette / profile panel:** centered modal with amber-tinted border and stronger shadow.
+- **Combat lanes:** bordered lane cards with glowing progress fill and highlighted self lane.
+
+No behavior changed in this pass — only JSX class names/kickers and CSS. `npm run build` passed and all screens were visually checked in the browser.
+
+## Landing v3 — Pinterest research
+
+Gunjit said v2 still looked like a generic AI-generated site and asked for Pinterest research. I opened Pinterest (needed his login) and searched *dark esports landing page design*. The recurring patterns in the pins:
+
+- oversized **condensed uppercase** display type, often a two-line statement
+- one aggressive accent against near-black, not several soft colors
+- atmospheric/angled panels, scanlines, glows and HUD-style stat strips
+- minimal nav, direct CTAs, almost no rounded "feature card" grids
+
+Rebuilt the landing page around those patterns ([landing-v3.png](landing-v3.png)):
+
+- new display font **Barlow Condensed** (loaded in `index.html`); headline `DOMINATE / THE ARENA`, first line white and second line amber with glow
+- top **ticker strip** (`QUICK PLAY ◆ RATED 1V1 ◆ EARN KEYS …`) for arcade feel
+- angled **live match feed** panel with scanline texture, amber halo, outlined `VS`, and two WPM lanes
+- **HUD stat strip** (`1V1`, `+30`, `TOP 10`, `6`) instead of feature cards
+- numbered `01 QUEUE / 02 RACE / 03 CLIMB` steps in a row
+
+The solo stage and all other screens from the earlier revamp are unchanged.
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.

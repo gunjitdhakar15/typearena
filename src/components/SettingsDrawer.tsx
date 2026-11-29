@@ -16,7 +16,10 @@ export function SettingsDrawer({ settings, onChange, theme, onTheme, onClose }: 
     <div className="overlay" onClick={onClose}>
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-head">
-          <h2>Settings</h2>
+          <div>
+            <span className="section-kicker">// PREFERENCES</span>
+            <h2>Settings</h2>
+          </div>
           <button className="icon-btn" onClick={onClose}>✕</button>
         </div>
 

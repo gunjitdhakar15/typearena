@@ -10,7 +10,7 @@ export function CommandPalette({ actions, onClose }: Props) {
     <div className="overlay" onClick={onClose}>
       <div className="palette" onClick={(e) => e.stopPropagation()}>
         <div className="palette-head">
-          <span>COMMAND</span>
+          <span>// COMMANDS</span>
           <kbd>esc</kbd>
         </div>
         {actions.map((a) => (

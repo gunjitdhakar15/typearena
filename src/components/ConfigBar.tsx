@@ -18,6 +18,7 @@ export function ConfigBar({ config, onChange, onMultiplayer, onHistory, onSettin
   return (
     <div className="config-bar">
       <div className="config-group">
+        <span className="config-label">mode</span>
         {MODES.map((m) => (
           <button key={m} className={`config-pill ${config.mode === m ? 'active' : ''}`} onClick={() => set({ mode: m })}>
             {m}
@@ -27,6 +28,7 @@ export function ConfigBar({ config, onChange, onMultiplayer, onHistory, onSettin
 
       {(config.mode === 'time' || config.mode === 'words') && (
         <div className="config-group config-values">
+          <span className="config-label">value</span>
           {(config.mode === 'time' ? TIME_OPTIONS : WORD_OPTIONS).map((n) => (
             <button
               key={n}
@@ -40,6 +42,7 @@ export function ConfigBar({ config, onChange, onMultiplayer, onHistory, onSettin
       )}
 
       <div className="config-group config-toggles">
+        <span className="config-label">rules</span>
         <button className={`config-toggle ${config.punctuation ? 'on' : ''}`} onClick={() => set({ punctuation: !config.punctuation })}>
           punctuation
         </button>
