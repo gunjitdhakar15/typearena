@@ -20,58 +20,56 @@ export function ProfilePanel({ profile, leaderboard, onClose }: Props) {
 
   return (
     <div className="overlay profile-overlay" onClick={onClose}>
-      <section className="panel profile-panel" onClick={(e) => e.stopPropagation()}>
-        <div className="panel-head">
-          <span className="section-kicker">// YOUR PROFILE</span>
-          <button className="btn btn-quiet" onClick={onClose}>✕</button>
+      <section className="profile-panel" onClick={(e) => e.stopPropagation()}>
+        <div className="profile-head">
+          <span className="section-kicker">// PROFILE</span>
+          <button onClick={onClose}>CLOSE ✕</button>
         </div>
 
-        <div className="profile-hero">
+        <div className="profile-identity">
           <span className="profile-icon" style={{ color: rank.color }}>{rank.icon}</span>
-          <div>
-            <strong style={{ color: rank.color }}>{rank.label}</strong>
-            <span>{profile?.name || 'Player'} · guest account</span>
+          <div className="profile-name">
+            <strong>{rank.label}</strong>
+            <span>{profile?.name || 'Player'} · GUEST</span>
           </div>
-          <div className="profile-rating">
-            <strong>{rating}</strong>
-            <span>rating</span>
-          </div>
+          <div className="profile-rating"><strong>{rating}</strong><span>RATING</span></div>
         </div>
 
-        <div className="rank-progress">
-          <div className="rank-progress-label">
-            <span>{rank.label}</span>
-            <span>{next ? `${next.min} · ${next.label}` : 'MAX RANK'}</span>
-          </div>
-          <div className="rank-bar"><i style={{ width: `${progress}%`, background: rank.color }} /></div>
+        <div className="progress-label">
+          <span>{rank.label}</span>
+          <span>{next ? `${next.min} · ${next.label}` : 'MAX RANK'}</span>
         </div>
+        <div className="profile-bar"><i style={{ width: `${progress}%`, background: rank.color }} /></div>
 
         <div className="profile-stats">
-          <div><strong>🔑 {profile?.keys ?? 0}</strong><span>keys</span></div>
-          <div><strong>{wins}</strong><span>wins</span></div>
-          <div><strong>{losses}</strong><span>losses</span></div>
-          <div><strong>{winRate}%</strong><span>win rate</span></div>
+          <div><strong>{profile?.keys ?? 0}</strong><span>KEYS</span></div>
+          <div><strong>{wins}</strong><span>WINS</span></div>
+          <div><strong>{losses}</strong><span>LOSSES</span></div>
+          <div><strong>{winRate}%</strong><span>WIN RATE</span></div>
         </div>
 
-        <p className="profile-note">Sign-in with Gmail, email or GitHub can be linked later. Your guest progress stays on this browser.</p>
-
-        <div className="panel-head leaderboard-head">
+        <div className="profile-head leaderboard-head">
           <span className="section-kicker">// LEADERBOARD</span>
         </div>
-        <div className="leaderboard-list">
-          <div className="leaderboard-row leaderboard-title">
-            <span>#</span><span>RACER</span><span>RATING</span><span>W/L</span>
-          </div>
-          {leaderboard.length === 0 && <p className="leaderboard-empty">No rated races yet.</p>}
-          {leaderboard.map((entry, i) => (
-            <div key={entry.accountId} className={`leaderboard-row ${entry.accountId === profile?.accountId ? 'leaderboard-self' : ''}`}>
-              <span>{i + 1}</span>
-              <span><i style={{ color: getRank(entry.rating).color }}>{getRank(entry.rating).icon}</i> {entry.name}</span>
-              <span>{entry.rating}</span>
-              <span>{entry.wins}/{entry.losses}</span>
-            </div>
-          ))}
-        </div>
+        <table className="leaderboard-table">
+          <thead><tr><th>#</th><th>RACER</th><th>RANK</th><th>RATING</th><th>W/L</th></tr></thead>
+          <tbody>
+            {leaderboard.length === 0 && (
+              <tr><td colSpan={5} className="leaderboard-empty">No rated races yet.</td></tr>
+            )}
+            {leaderboard.map((entry, i) => (
+              <tr key={entry.accountId} className={entry.accountId === profile?.accountId ? 'leaderboard-self' : ''}>
+                <td>{i + 1}</td>
+                <td><i style={{ color: getRank(entry.rating).color }}>{getRank(entry.rating).icon}</i> {entry.name}</td>
+                <td>{entry.rank}</td>
+                <td>{entry.rating}</td>
+                <td>{entry.wins}/{entry.losses}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <p className="profile-note">Sign-in with Gmail, email or GitHub can be linked later. Guest progress stays in this browser.</p>
       </section>
     </div>
   )

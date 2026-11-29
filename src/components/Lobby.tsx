@@ -28,18 +28,18 @@ export function ArenaMenu({
 
   return (
     <section className="arena-menu">
-      <button className="back-link" onClick={onBack}>← Back to test</button>
+      <button className="back-link" onClick={onBack}>← TEST</button>
       <div className="arena-title">
         <span className="section-kicker">// MULTIPLAYER</span>
-        <h1>THE ARENA</h1>
-        <p>Race real people. Same words, same clock, one winner.</p>
+        <h1>ARENA</h1>
+        <p>Race real people. Same words, one winner.</p>
       </div>
 
-      <div className="arena-profile">
-        <span className="arena-rank" style={{ color: rank.color }}>{rank.icon} {rank.label}</span>
+      <div className="arena-strip">
+        <span style={{ color: rank.color }}>{rank.icon} {rank.label}</span>
         <strong>{rating}</strong>
-        <span className="arena-keys">🔑 {profile?.keys ?? 0}</span>
-        <button className="btn btn-quiet" onClick={onLeaderboard}>Leaderboard</button>
+        <span>KEYS {profile?.keys ?? 0}</span>
+        <button onClick={onLeaderboard}>LEADERBOARD ↗</button>
       </div>
 
       <label className="name-field">
@@ -47,45 +47,34 @@ export function ArenaMenu({
         <input value={name} maxLength={16} onChange={(e) => setName(e.target.value)} placeholder="Your name" />
       </label>
 
-      {error && <div className="arena-error">{error}</div>}
+      {error && <div className="arena-error">! {error}</div>}
 
-      <div className="arena-options">
-        <button className="arena-option featured" onClick={onQuick}>
-          <span className="option-icon">⚡</span>
-          <strong>Quick Play</strong>
-          <span>Rated 1v1 with a racer near your rating.</span>
-          <em>→</em>
+      <div className="arena-rows">
+        <button className="arena-row" onClick={onQuick}>
+          <span>01</span><strong>QUICK PLAY</strong><em>Rated 1v1 near your rating →</em>
         </button>
-        <button className="arena-option" onClick={onChallenge}>
-          <span className="option-icon">◎</span>
-          <strong>Start 1v1 Match</strong>
-          <span>Open a rated match — others get matched into it.</span>
-          <em>→</em>
+        <button className="arena-row" onClick={onChallenge}>
+          <span>02</span><strong>START 1V1 MATCH</strong><em>Open a rated match →</em>
         </button>
-        <button className="arena-option" onClick={onCreate}>
-          <span className="option-icon">＋</span>
-          <strong>Create room</strong>
-          <span>Private, unrated room for friends.</span>
-          <em>→</em>
+        <button className="arena-row" onClick={onCreate}>
+          <span>03</span><strong>CREATE ROOM</strong><em>Private, unrated →</em>
         </button>
-        <div className="arena-option join-option">
-          <span className="option-icon">⌁</span>
-          <strong>Join room</strong>
-          <span>Enter a code to race your friends.</span>
-          <div className="join-row">
+        <div className="arena-row join-row">
+          <span>04</span><strong>JOIN ROOM</strong>
+          <div className="join-row-controls">
             <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="CODE" maxLength={6} />
-            <button onClick={onJoin}>Join</button>
+            <button onClick={onJoin}>JOIN →</button>
           </div>
         </div>
       </div>
 
       {openMatches.length > 0 && (
-        <div className="open-matches">
+        <div className="arena-open">
           <span className="section-kicker">// OPEN MATCHES</span>
           {openMatches.map((match) => {
             const matchRank = getRank(match.rating)
             return (
-              <button key={match.code} className="open-match" onClick={() => onJoinCode(match.code)}>
+              <button key={match.code} className="arena-open-row" onClick={() => onJoinCode(match.code)}>
                 <span style={{ color: matchRank.color }}>{matchRank.icon}</span>
                 <strong>{match.host}</strong>
                 <span>{match.rating} · {match.rank}</span>
@@ -107,11 +96,11 @@ type SearchingProps = {
 export function Searching({ onCancel, rating }: SearchingProps) {
   return (
     <section className="searching-screen">
-      <div className="searching-ring"><span /></div>
-      <h2>Finding a racer…</h2>
-      <p>Looking for someone near {rating} rating.</p>
-      <p className="searching-hint">The range widens the longer you wait.</p>
-      <button className="btn btn-quiet" onClick={onCancel}>Cancel</button>
+      <span className="section-kicker">// MATCHMAKING</span>
+      <h2>FINDING A RACER</h2>
+      <p>Looking near {rating} rating. The range widens as you wait.</p>
+      <div className="searching-bar"><i /></div>
+      <button className="btn btn-outline" onClick={onCancel}>CANCEL</button>
     </section>
   )
 }
@@ -130,14 +119,14 @@ export function RoomLobby({ room, playerId, onReady, onLeave }: LobbyProps) {
   return (
     <section className="room-lobby">
       <div className="room-top">
-        <button className="back-link" onClick={onLeave}>← Leave room</button>
+        <button className="back-link" onClick={onLeave}>← LEAVE</button>
         <span className="section-kicker">{room.mode === 'private' ? '// PRIVATE ROOM' : '// 1V1 MATCH'}</span>
       </div>
 
       <div className="room-code-block">
         <span>{room.mode === 'private' ? 'ROOM CODE' : 'MATCH CODE'}</span>
         <strong>{room.code}</strong>
-        <p>{room.rated ? 'Rated race — win keys and rating.' : 'Unrated practice with friends.'}</p>
+        <p>{room.rated ? 'Rated race — keys and rating at stake.' : 'Unrated practice with friends.'}</p>
       </div>
 
       {room.state === 'countdown' ? (
@@ -154,20 +143,20 @@ export function RoomLobby({ room, playerId, onReady, onLeave }: LobbyProps) {
                 <div key={p.id} className={`room-player ${p.ready ? 'ready' : ''} ${p.id === playerId ? 'self' : ''}`}>
                   <span className="player-dot" />
                   <span className="player-name">{p.name}{p.id === playerId && <em>YOU</em>}</span>
-                  <span className="player-rank" style={{ color: rank.color }}>{rank.icon} {p.rating} {rank.label}</span>
+                  <span className="player-rank" style={{ color: rank.color }}>{rank.icon} {p.rating}</span>
                   <span className="player-status">{p.ready ? 'READY' : 'WAITING'}</span>
                 </div>
               )
             })}
           </div>
 
-          <button className={`btn ${me?.ready ? 'btn-quiet' : 'btn-primary'} btn-lg`} onClick={() => onReady(!me?.ready)}>
-            {me?.ready ? 'Cancel ready' : 'Ready up'}
+          <button className={`btn ${me?.ready ? 'btn-outline' : 'btn-primary'}`} onClick={() => onReady(!me?.ready)}>
+            {me?.ready ? 'CANCEL READY' : 'READY UP'}
           </button>
           <p className="room-hint">
             {room.players.length < 2
               ? 'Need 2 racers to start.'
-              : allReady ? 'All racers ready — starting soon.' : 'Waiting for the other racer to ready up.'}
+              : allReady ? 'All racers ready — starting soon.' : 'Waiting for the other racer.'}
           </p>
         </>
       )}
