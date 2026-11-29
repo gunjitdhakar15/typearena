@@ -6,7 +6,10 @@ import { getName, getSettings, getTheme, loadResults, saveResult, setSettings, s
 import type { Settings } from './lib/storage'
 import { applyTheme } from './lib/themes'
 import { connect, send } from './lib/multiplayer'
-import type { RoomState } from './lib/multiplayer'
+import type { LeaderboardEntry, OpenMatch, Profile, RoomState } from './lib/multiplayer'
+import { getAccountId } from './lib/profile'
+import { getRank } from './lib/ranks'
+import { START_RATING } from './lib/rating'
 import { ConfigBar } from './components/ConfigBar'
 import { TypingTest } from './components/TypingTest'
 import { Results, RoomResults } from './components/Results'
@@ -15,6 +18,7 @@ import { CombatRace } from './components/CombatRace'
 import { SettingsDrawer } from './components/SettingsDrawer'
 import { CommandPalette } from './components/CommandPalette'
 import { History } from './components/History'
+import { ProfilePanel } from './components/Profile'
 
 type Screen = 'test' | 'results' | 'arena' | 'searching' | 'room' | 'roomResults'
 
@@ -44,7 +48,12 @@ export default function App() {
   const [playerId, setPlayerId] = useState<string | null>(null)
   const [codeInput, setCodeInput] = useState('')
   const [arenaError, setArenaError] = useState('')
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
+  const [openMatches, setOpenMatches] = useState<OpenMatch[]>([])
+  const [profileOpen, setProfileOpen] = useState(false)
   const tabRef = useRef(false)
+  const socketRef = useRef<WebSocket | null>(null)
 
   useEffect(() => { applyTheme(theme) }, [theme])
 
@@ -62,10 +71,16 @@ export default function App() {
       }
       if (msg.type === 'searching') { setArenaError(''); setScreen('searching') }
       if (msg.type === 'cancelled') setScreen('arena')
+      if (msg.type === 'profile') setProfile(msg.profile)
+      if (msg.type === 'leaderboard') setLeaderboard(msg.entries)
+      if (msg.type === 'open-matches') setOpenMatches(msg.matches)
       if (msg.type === 'error') { setArenaError(msg.message); setScreen('arena') }
+    }, () => {
+      send(socketRef.current, { type: 'hello', accountId: getAccountId(), name: getName() })
     })
+    socketRef.current = socket
     setWs(socket)
-    return () => socket.close()
+    return () => { socketRef.current = null; socket.close() }
   }, [])
 
   const restart = useCallback(() => {
@@ -115,7 +130,8 @@ export default function App() {
       }
       if (e.key === 'Escape') {
         e.preventDefault()
-        if (settingsOpen) setSettingsOpen(false)
+        if (profileOpen) setProfileOpen(false)
+        else if (settingsOpen) setSettingsOpen(false)
         else if (historyOpen) setHistoryOpen(false)
         else if (paletteOpen) setPaletteOpen(false)
         else if (screen === 'arena' || screen === 'searching') restart()
@@ -124,7 +140,7 @@ export default function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [screen, settingsOpen, historyOpen, paletteOpen, restart])
+  }, [screen, profileOpen, settingsOpen, historyOpen, paletteOpen, restart])
 
   const updateSettings = (next: Settings) => {
     setSettingsState(next)
@@ -148,6 +164,11 @@ export default function App() {
     restart()
   }
 
+  const openLeaderboard = () => {
+    setProfileOpen(true)
+    send(ws, { type: 'leaderboard' })
+  }
+
   const paletteActions = [
     { label: 'Restart test', hint: 'tab enter', run: restart },
     { label: 'Open settings', hint: 'settings', run: () => setSettingsOpen(true) },
@@ -157,6 +178,7 @@ export default function App() {
   ]
 
   const racing = room?.state === 'racing' || room?.state === 'countdown'
+  const rank = getRank(profile?.rating ?? START_RATING)
   const customEditor = (
     <label className="custom-editor">
       <span>YOUR TEXT</span>
@@ -178,6 +200,12 @@ export default function App() {
         </button>
         <div className="topbar-right">
           <span className="topbar-mode">{modeLabel(config)}</span>
+          <button className="profile-chip" onClick={openLeaderboard} title="Profile and leaderboard">
+            <span style={{ color: rank.color }}>{rank.icon}</span>
+            <strong>{profile?.rating ?? START_RATING}</strong>
+            <span style={{ color: rank.color }}>{rank.label}</span>
+          </button>
+          <button className="keys-chip" onClick={openLeaderboard} title="Your keys">🔑 {profile?.keys ?? 0}</button>
           <button className="name-chip" onClick={commitName} title="Click to save name">
             <span className="avatar">{name.charAt(0).toUpperCase()}</span>
             <input value={name} maxLength={16} onChange={(e) => setNameState(e.target.value)} aria-label="Display name" />
@@ -229,14 +257,24 @@ export default function App() {
             code={codeInput}
             setCode={setCodeInput}
             error={arenaError}
+            profile={profile}
+            openMatches={openMatches}
             onQuick={() => send(ws, { type: 'quick', name })}
+            onChallenge={() => send(ws, { type: 'challenge', name })}
             onCreate={() => send(ws, { type: 'create', name })}
             onJoin={() => send(ws, { type: 'join', code: codeInput, name })}
+            onJoinCode={(matchCode) => send(ws, { type: 'join', code: matchCode, name })}
+            onLeaderboard={openLeaderboard}
             onBack={restart}
           />
         )}
 
-        {screen === 'searching' && <Searching onCancel={() => send(ws, { type: 'cancel' })} />}
+        {screen === 'searching' && (
+          <Searching
+            rating={profile?.rating ?? START_RATING}
+            onCancel={() => send(ws, { type: 'cancel' })}
+          />
+        )}
 
         {screen === 'room' && room && playerId && (
           racing ? (
@@ -286,6 +324,13 @@ export default function App() {
       )}
       {historyOpen && <History results={results} onClose={() => setHistoryOpen(false)} />}
       {paletteOpen && <CommandPalette actions={paletteActions} onClose={() => setPaletteOpen(false)} />}
+      {profileOpen && (
+        <ProfilePanel
+          profile={profile}
+          leaderboard={leaderboard}
+          onClose={() => setProfileOpen(false)}
+        />
+      )}
     </div>
   )
 }

@@ -72,6 +72,8 @@ type RoomProps = {
 export function RoomResults({ room, playerId, onRematch, onLeave }: RoomProps) {
   const rank = room.results.find((r) => r.id === playerId)
   const winner = room.results[0]
+  const reward = rank
+  const delta = reward?.ratingDelta ?? 0
 
   return (
     <section className="room-results">
@@ -80,6 +82,19 @@ export function RoomResults({ room, playerId, onRematch, onLeave }: RoomProps) {
         <h1>{rank?.place === 1 ? 'YOU WON' : rank ? `YOU FINISHED #${rank.place}` : 'RACE OVER'}</h1>
         {winner && <p>{winner.name} topped the board at {winner.wpm} WPM.</p>}
       </div>
+
+      {reward && (
+        <div className="reward-strip">
+          <div><span>KEYS</span><strong>+{reward.keys}</strong></div>
+          <div>
+            <span>RATING</span>
+            <strong style={{ color: delta >= 0 ? 'var(--accent)' : 'var(--bad)' }}>
+              {delta >= 0 ? `▲ +${delta}` : `▼ ${delta}`}
+            </strong>
+          </div>
+          <div><span>RANK</span><strong>{reward.rank}</strong></div>
+        </div>
+      )}
 
       <div className="standings">
         <div className="standing-row standing-head">

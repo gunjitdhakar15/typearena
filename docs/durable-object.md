@@ -59,3 +59,11 @@ The object uses `state.acceptWebSocket` plus `webSocketMessage`/`webSocketClose`
 - Verified in code: `worker/room.ts` and `worker/index.ts` read in full on 2026-11-29.
 - Verified live: room `MC9VZ` created and broadcast to two clients on the deployed Worker.
 - To confirm: behavior across Durable Object restarts with live sockets; duration/request usage on free tier at real traffic; whether to shard the global object.
+
+## Update 2026-11-29 — profiles and rewards
+
+- A second SQLite key, `profiles`, holds `accountId → {name, rating, keys, wins, losses, updatedAt}`, loaded in the constructor and written by `persistProfiles()`.
+- `hello` maps a stable guest `accountId` to a profile; `leaderboard` returns the top 10 by rating.
+- Rated 1v1 finishes compute Elo deltas and key rewards, update both profiles, send fresh `profile` messages and broadcast the new leaderboard.
+- Incoming WPM is clamped to 0–300 and accuracy/consistency to 0–100 before results are stored.
+- See [arena-gamification.md](arena-gamification.md) for the full design and verification.

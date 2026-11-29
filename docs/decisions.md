@@ -25,6 +25,12 @@ related:
 | 2026-11-29 | Prefer **Workers Builds** over GitHub Actions for auto-deploy | No API token to manage; native dashboard integration | Actions + `CLOUDFLARE_API_TOKEN` secret |
 | 2026-11-29 | Keep scores client-side for v1, with risk recorded | Fastest path to a playable version; validation can be added later | Server-authoritative scoring up front |
 | 2026-11-29 | Create this **OKF Obsidian vault** inside `docs/` | User wants every decision/command/result logged in minute detail so nothing is lost in chat | Ad-hoc chat-only history |
+| 2026-11-29 | **Guest identity first**; Gmail/email/GitHub login optional and deferred | No users yet; profile is keyed by `accountId`, so login can replace the guest UUID later without a data migration | Building OAuth before the game loop |
+| 2026-11-29 | Rewards: **+30 keys win / +10 loss**, Elo start **1000**, K=**32**, floor **100** | User approved these defaults; both sides always earn keys | No-reward or win-only economy |
+| 2026-11-29 | Quick Play is **strict 1v1**, with rating tolerance ±100 widening ±50/5s to ±400 | User confirmed 1v1 only; fair matches without long waits | Group matches of up to 4 |
+| 2026-11-29 | **Public challenge** rooms that searching players join first | Satisfies "start a match and others get matchmaking with them" | Only anonymous queue pairing |
+| 2026-11-29 | **Private rooms stay unrated and multi-player** | User said private rooms are a separate task to tackle later | Forcing 1v1 on private rooms now |
+| 2026-11-29 | **Top-10 leaderboard** in the profile panel | User wants a leaderboard; minimal UI, no separate page | Full leaderboard page / cloud accounts |
 
 ## How to add a decision
 

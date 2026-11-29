@@ -73,3 +73,13 @@ lobby ──(all ready, >=2 players)──> countdown ──(3s alarm tick)─�
 - Verified in code: `worker/room.ts`, `src/App.tsx`, `src/lib/multiplayer.ts` read on 2026-11-29.
 - Verified live: two simulated clients sent `quick` and both received `joined` with the same room code (`MC9VZ`) on the main account.
 - To confirm: countdown → racing → results transitions under real human latency; server-side score validation.
+
+## Update 2026-11-29 — gamification protocol
+
+The tables above describe the base protocol. The 1v1/rewards layer adds:
+
+- **Client → server:** `hello {accountId, name}`, `challenge {name}`, `leaderboard`.
+- **Server → client:** `profile {profile}`, `leaderboard {entries}`, `open-matches {matches}`; `searching` now includes `rating`.
+- `RoomState` gains `mode` (`quick`/`challenge`/`private`) and `rated`; each player carries `rating` and `rank`; each result carries `keys`, `ratingDelta` and `rank`.
+- Quick Play pairs exactly 2 players; open `challenge` rooms are filled by searching players first.
+- See [arena-gamification.md](arena-gamification.md) for the full design and verification.

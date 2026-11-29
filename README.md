@@ -10,8 +10,9 @@ A fast, keyboard-first typing game with live 1v1 and small-group races.
 
 - Solo tests: time (15/30/60/120s), words, quotes, custom text, zen
 - Live WPM, accuracy, raw speed, consistency, and a speed graph
-- Arena: Quick Play matchmaking (1v1 or up to 4) and private rooms by code
+- Arena: rated 1v1 Quick Play, public challenge matches and private rooms by code
 - Same passage for everyone, countdown, live standings, one-click rematch
+- Progression: earn keys on every race, Elo rating with rank badges, and a top-10 leaderboard (guest profile saved in your browser)
 - Themes, caret styles, blind mode, key sounds, and an `Esc` command palette
 - Local history and personal bests — no account required
 
