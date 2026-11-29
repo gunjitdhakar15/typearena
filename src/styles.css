@@ -45,17 +45,17 @@ kbd {
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  display: inline-flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 9px;
   background: none; border: 0; padding: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px; font-weight: 700; letter-spacing: .06em;
-  color: var(--sub);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px; font-weight: 700; letter-spacing: .01em;
+  color: var(--text);
 }
-.brand > span:last-child > span { color: var(--accent); }
+.brand-word { letter-spacing: .02em; }
+.brand-word > span { color: var(--accent); }
 .brand-mark {
-  width: 28px; height: 28px; border-radius: 7px;
-  display: grid; place-items: center;
-  border: 1px solid var(--accent); color: var(--accent); font-size: 15px;
+  flex: 0 0 auto; color: var(--accent);
+  border-radius: 7px; background: rgba(94,234,212,.08);
 }
 .topbar-right { display: flex; align-items: center; gap: 18px; }
 .topbar-mode { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sub); text-transform: uppercase; letter-spacing: .08em; }

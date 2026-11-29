@@ -20,6 +20,7 @@ import { CommandPalette } from './components/CommandPalette'
 import { History } from './components/History'
 import { ProfilePanel } from './components/Profile'
 import { Home } from './components/Home'
+import { BrandMark } from './components/Brand'
 
 type Screen = 'home' | 'test' | 'results' | 'arena' | 'searching' | 'room' | 'roomResults'
 
@@ -198,9 +199,9 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button className="brand" onClick={() => setScreen('home')}>
-          <span className="brand-mark">⌨</span>
-          <span>TYPE<span>ARENA</span></span>
+        <button className="brand" onClick={() => setScreen('home')} aria-label="TypeArena home">
+          <BrandMark />
+          <span className="brand-word">TYPE<span>ARENA</span></span>
         </button>
         <div className="topbar-right">
           <span className="topbar-mode">{modeLabel(config)}</span>

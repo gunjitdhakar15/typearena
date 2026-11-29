@@ -20,6 +20,7 @@ related:
   - reverse-engineer-anything.md
   - arena-gamification.md
   - ui-identity.md
+  - brand-assets.md
 ---
 
 > 🔵 **Key note** — this is the room index. Every note below uses the five-key OKF frontmatter (`type`, `title`, `description`, `tags`, `related`), kebab-case filenames, and relative links that resolve in Obsidian and on GitHub.
@@ -54,6 +55,7 @@ This vault is the record of what TypeArena is and what we did to build and ship 
 | Reverse Engineer Anything | Open question about `morluto/rea` | [reverse-engineer-anything.md](reverse-engineer-anything.md) |
 | Arena gamification | 1v1, keys, Elo ratings, badges, leaderboard | [arena-gamification.md](arena-gamification.md) |
 | UI identity | Landing page and framed solo stage (no Monkeytype copy) | [ui-identity.md](ui-identity.md) |
+| Brand assets | Favicon, logo mark and wordmark | [brand-assets.md](brand-assets.md) |
 
 ## Conventions
 
