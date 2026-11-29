@@ -31,6 +31,8 @@ related:
 | 2026-11-29 | **Public challenge** rooms that searching players join first | Satisfies "start a match and others get matchmaking with them" | Only anonymous queue pairing |
 | 2026-11-29 | **Private rooms stay unrated and multi-player** | User said private rooms are a separate task to tackle later | Forcing 1v1 on private rooms now |
 | 2026-11-29 | **Top-10 leaderboard** in the profile panel | User wants a leaderboard; minimal UI, no separate page | Full leaderboard page / cloud accounts |
+| 2026-11-29 | Open on a **landing page**, not the typing test | User said the first screen looked like a bad Monkeytype copy; the competitive layer needs to be visible immediately | Keeping the bare test as the home screen |
+| 2026-11-29 | Wrap the solo test in a **framed stage** with progress bar | Same typing engine, distinct game feel; minimal change | Full visual redesign of the typing engine |
 
 ## How to add a decision
 

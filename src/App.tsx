@@ -19,8 +19,9 @@ import { SettingsDrawer } from './components/SettingsDrawer'
 import { CommandPalette } from './components/CommandPalette'
 import { History } from './components/History'
 import { ProfilePanel } from './components/Profile'
+import { Home } from './components/Home'
 
-type Screen = 'test' | 'results' | 'arena' | 'searching' | 'room' | 'roomResults'
+type Screen = 'home' | 'test' | 'results' | 'arena' | 'searching' | 'room' | 'roomResults'
 
 const DEFAULT_CONFIG: TestConfig = {
   mode: 'time',
@@ -31,7 +32,7 @@ const DEFAULT_CONFIG: TestConfig = {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<Screen>('test')
+  const [screen, setScreen] = useState<Screen>('home')
   const [config, setConfig] = useState<TestConfig>(DEFAULT_CONFIG)
   const [text, setText] = useState(() => generateText(DEFAULT_CONFIG))
   const [restartKey, setRestartKey] = useState(0)
@@ -74,7 +75,10 @@ export default function App() {
       if (msg.type === 'profile') setProfile(msg.profile)
       if (msg.type === 'leaderboard') setLeaderboard(msg.entries)
       if (msg.type === 'open-matches') setOpenMatches(msg.matches)
-      if (msg.type === 'error') { setArenaError(msg.message); setScreen('arena') }
+      if (msg.type === 'error') {
+        setArenaError(msg.message)
+        setScreen((s) => (s === 'arena' || s === 'searching' || s === 'room' || s === 'roomResults') ? 'arena' : s)
+      }
     }, () => {
       send(socketRef.current, { type: 'hello', accountId: getAccountId(), name: getName() })
     })
@@ -194,7 +198,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <button className="brand" onClick={restart}>
+        <button className="brand" onClick={() => setScreen('home')}>
           <span className="brand-mark">⌨</span>
           <span>TYPE<span>ARENA</span></span>
         </button>
@@ -213,7 +217,7 @@ export default function App() {
         </div>
       </header>
 
-      {screen !== 'arena' && screen !== 'searching' && screen !== 'room' && screen !== 'roomResults' && (
+      {screen !== 'home' && screen !== 'arena' && screen !== 'searching' && screen !== 'room' && screen !== 'roomResults' && (
         <ConfigBar
           config={config}
           onChange={changeConfig}
@@ -224,6 +228,16 @@ export default function App() {
       )}
 
       <main className="main">
+        {screen === 'home' && (
+          <Home
+            profile={profile}
+            leaderboard={leaderboard}
+            onSolo={() => setScreen('test')}
+            onArena={() => setScreen('arena')}
+            onLeaderboard={openLeaderboard}
+          />
+        )}
+
         {screen === 'test' && (
           <>
             {config.mode === 'custom' && customEditor}

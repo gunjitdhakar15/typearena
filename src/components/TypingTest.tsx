@@ -206,48 +206,58 @@ export function TypingTest({
   const liveAcc = calculateAccuracy(correctSoFar, typed.length)
   const timeValue = fixedDuration ? Math.max(0, fixedDuration - elapsed) : elapsed
   const timeLabel = fixedDuration ? 'left' : 'time'
+  const progress = text.length ? Math.min(100, (typed.length / text.length) * 100) : 0
 
   return (
     <section className={`test-screen ${locked ? 'is-locked' : ''}`}>
-      <div className="live-row">
-        <div className="live-item"><strong>{liveWpm}</strong><span>wpm</span></div>
-        <div className="live-item"><strong>{liveAcc}%</strong><span>acc</span></div>
-        <div className="live-item"><strong>{timeValue.toFixed(1)}</strong><span>{timeLabel}</span></div>
-      </div>
-
-      {locked && <div className="locked-banner">● RACE STARTS SHORTLY — GET READY</div>}
-
-      <div className="words-wrap" ref={wordsWrapRef} onClick={() => inputRef.current?.focus()}>
-        <input
-          ref={inputRef}
-          className="capture-input"
-          value={typed}
-          onChange={handleChange}
-          onPaste={(e) => e.preventDefault()}
-          readOnly={locked}
-          spellCheck={false}
-          autoComplete="off"
-          autoCapitalize="off"
-          autoFocus
-          aria-label="Type the text"
-        />
-        <div
-          className={`words ${settings.blind ? 'blind' : ''} ${settings.smoothCaret ? 'smooth' : ''}`}
-          data-caret={settings.caret}
-        >
-          {text.split('').map((ch, i) => {
-            const state = i < typed.length
-              ? (typed[i] === ch ? 'correct' : 'wrong')
-              : i === typed.length && !finished ? 'current' : 'pending'
-            return <span key={i} className={`ch ${state}`}>{ch}</span>
-          })}
+      <div className={`test-stage ${locked ? 'arena-stage' : ''}`}>
+        <div className="stage-head">
+          <span className="section-kicker">{locked ? '// ARENA RACE' : '// SOLO SPRINT'}</span>
+          <span className="stage-mode">{modeLabel}</span>
         </div>
-      </div>
 
-      <div className="test-hint">
-        <span><kbd>tab</kbd> + <kbd>enter</kbd> restart</span>
-        <span><kbd>esc</kbd> commands</span>
-        <span className="hint-mode">{modeLabel}</span>
+        <div className="live-row">
+          <div className="live-item"><strong>{liveWpm}</strong><span>wpm</span></div>
+          <div className="live-item"><strong>{liveAcc}%</strong><span>acc</span></div>
+          <div className="live-item"><strong>{timeValue.toFixed(1)}</strong><span>{timeLabel}</span></div>
+        </div>
+
+        <div className="stage-progress"><i style={{ width: `${progress}%` }} /></div>
+
+        {locked && <div className="locked-banner">● RACE STARTS SHORTLY — GET READY</div>}
+
+        <div className="words-wrap" ref={wordsWrapRef} onClick={() => inputRef.current?.focus()}>
+          <input
+            ref={inputRef}
+            className="capture-input"
+            value={typed}
+            onChange={handleChange}
+            onPaste={(e) => e.preventDefault()}
+            readOnly={locked}
+            spellCheck={false}
+            autoComplete="off"
+            autoCapitalize="off"
+            autoFocus
+            aria-label="Type the text"
+          />
+          <div
+            className={`words ${settings.blind ? 'blind' : ''} ${settings.smoothCaret ? 'smooth' : ''}`}
+            data-caret={settings.caret}
+          >
+            {text.split('').map((ch, i) => {
+              const state = i < typed.length
+                ? (typed[i] === ch ? 'correct' : 'wrong')
+                : i === typed.length && !finished ? 'current' : 'pending'
+              return <span key={i} className={`ch ${state}`}>{ch}</span>
+            })}
+          </div>
+        </div>
+
+        <div className="test-hint">
+          <span><kbd>tab</kbd> + <kbd>enter</kbd> restart</span>
+          <span><kbd>esc</kbd> commands</span>
+          <span className="hint-mode">{modeLabel}</span>
+        </div>
       </div>
     </section>
   )
