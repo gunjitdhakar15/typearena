@@ -174,6 +174,15 @@ export default function App() {
     send(ws, { type: 'leaderboard' })
   }
 
+  const goNav = (next: Screen) => {
+    if (room && (screen === 'room' || screen === 'roomResults' || screen === 'searching')) {
+      send(ws, { type: 'leave' })
+      setRoom(null)
+      setPlayerId(null)
+    }
+    setScreen(next)
+  }
+
   const paletteActions = [
     { label: 'Restart test', hint: 'tab enter', run: restart },
     { label: 'Open settings', hint: 'settings', run: () => setSettingsOpen(true) },
@@ -204,6 +213,11 @@ export default function App() {
           <span className="brand-word">TYPE<span>ARENA</span></span>
         </button>
         <div className="topbar-right">
+          <nav className="topnav" aria-label="Main navigation">
+            <button className={screen === 'test' ? 'active' : ''} onClick={() => goNav('test')}>TEST</button>
+            <button className={!profileOpen && ['arena', 'searching', 'room', 'roomResults'].includes(screen) ? 'active' : ''} onClick={() => goNav('arena')}>ARENA</button>
+            <button className={profileOpen ? 'active' : ''} onClick={openLeaderboard}>RANKS</button>
+          </nav>
           <span className="topbar-mode">{modeLabel(config)}</span>
           <button className="profile-chip" onClick={openLeaderboard} title="Profile and leaderboard">
             <span style={{ color: rank.color }}>{rank.icon}</span>

@@ -108,6 +108,22 @@ Bugs found and fixed during browser verification:
 
 Final browser metrics: viewport 1266×672, landing screen 1124×612 at y=60, `scrollHeight` 672, `scrollY` 0 — exactly one screen. See [landing-v6.png](landing-v6.png).
 
+## UI cleanup — solo, arena, ranks, navigation
+
+Gunjit's feedback on v6: solo was a cheap Monkeytype copy, arena was sloppy/cluttered, ranks was horrible, and the back button was unclear.
+
+- **Navigation:** added a persistent `TEST / ARENA / RANKS` nav in the top bar with an active state. `goNav()` leaves the room cleanly when navigating away from a race. Contextual back links remain but are now bordered buttons. Only one nav item is highlighted at a time.
+- **Solo** ([solo-flat.png](solo-flat.png)): removed rounded card/glow. Stats sit in bordered cells above the passage, config pills are square with a solid-cyan active state, words sit in a flat bordered stage, hint row is a footer. Passage is bounded to 260px so the header never gets pushed off-screen.
+- **Arena** ([arena-flat.png](arena-flat.png)): replaced feature cards with a numbered flat table of rows (`01 QUICK PLAY`, `02 START 1V1 MATCH`, `03 CREATE ROOM`, `04 JOIN ROOM`). Offline error is now a quiet bordered strip, not a loud red box.
+- **Ranks** ([ranks-flat.png](ranks-flat.png)): profile modal is square with a cyan border, a real leaderboard table (`# / RACER / RANK / RATING / W/L`), flat stat cells and no glow.
+
+Bugs fixed during verification:
+1. Removing `max-height` from the words wrap let a 720px passage push the whole page down; bounded to 260px with a fade mask again.
+2. Both ARENA and RANKS nav items highlighted when the profile was open; arena active now requires `!profileOpen`.
+3. Old rounded stat cells in the profile panel were still rounded; forced `border-radius: 0`.
+
+`npm run build` passed and all screens were re-checked in the browser.
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.
