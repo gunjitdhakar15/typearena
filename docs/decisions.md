@@ -1,0 +1,36 @@
+---
+type: note
+title: Decisions
+description: "Dated decision log for TypeArena: platform, accounts, GitHub, key architecture choices and their reasons."
+tags: [decisions, log]
+related:
+  - index.md
+  - system-architecture.md
+  - deployment-cloudflare.md
+  - github-source-of-truth.md
+  - open-items.md
+---
+
+# Decisions
+
+| Date | Decision | Why | Alternative not taken |
+|---|---|---|---|
+| 2026-11-29 | Build on **Cloudflare Workers + Durable Objects**, not Pages or a VPS | Needs WebSockets and shared room state; free 24x7, global edge, no machine to manage | Cloudflare Pages (no native Durable Objects), dedicated server (cost + ops) |
+| 2026-11-29 | Use **one global Durable Object** (`idFromName('global')`) for all rooms | Simplest correct design for a game with no users yet; one consistent coordinator | Sharded objects per room/region — deferred to scaling time |
+| 2026-11-29 | Deploy first to the logged-in secondary account, then **move to main** `gunjit15@gmail.com` | User wanted the live site on the main account; secondary stays isolated | Keep secondary as the only home |
+| 2026-11-29 | Keep the old secondary deployment alive until the main one is verified, then delete | Avoid downtime/confusion during the move | Delete immediately (risky) |
+| 2026-11-29 | Make **GitHub the source of truth**, PC is a working copy | PC loss must not lose the source; enables future CI | Local-only source with manual `wrangler deploy` |
+| 2026-11-29 | Use browser sign-in for `git push` instead of `gh auth login` | User chose the easiest path; Git Credential Manager handles it | GitHub CLI token / SSH key |
+| 2026-11-29 | Repo is **public** (as created on GitHub) | Observed on the repo page; no action was taken to change it | Private (can still be changed later) |
+| 2026-11-29 | Prefer **Workers Builds** over GitHub Actions for auto-deploy | No API token to manage; native dashboard integration | Actions + `CLOUDFLARE_API_TOKEN` secret |
+| 2026-11-29 | Keep scores client-side for v1, with risk recorded | Fastest path to a playable version; validation can be added later | Server-authoritative scoring up front |
+| 2026-11-29 | Create this **OKF Obsidian vault** inside `docs/` | User wants every decision/command/result logged in minute detail so nothing is lost in chat | Ad-hoc chat-only history |
+
+## How to add a decision
+
+Append a row with the date, the decision, the reason, and the rejected alternative. Link to the relevant note. If it is blocked or not yet done, put it in [open-items.md](open-items.md) instead.
+
+## Status
+
+- Verified: all decisions above came from the 2026-11-29 session; see [session-2026-11-29.md](session-2026-11-29.md).
+- To confirm: Workers Builds connection and the `rea` repo question.

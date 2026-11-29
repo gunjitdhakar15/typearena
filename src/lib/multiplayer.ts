@@ -52,7 +52,7 @@ export function connect(onMessage: (msg: ServerMessage) => void): WebSocket {
     try { onMessage(JSON.parse(String(event.data)) as ServerMessage) } catch { /* ignore bad payloads */ }
   }
   ws.onerror = () => {
-    onMessage({ type: 'error', message: 'Arena server is offline. Start it with: npm run server' })
+    onMessage({ type: 'error', message: 'Arena server is offline — please refresh and try again.' })
   }
   return ws
 }
