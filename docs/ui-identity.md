@@ -82,6 +82,16 @@ Rebuilt the landing page around those patterns ([landing-v3.png](landing-v3.png)
 
 The solo stage and all other screens from the earlier revamp are unchanged.
 
+## Landing v4 — minimal, ice palette, cursor keyboard
+
+Gunjit said v3 was still cluttered and the color/font were wrong. He chose **ice/cyan glow** and **clean geometric type** (Space Grotesk for headlines, JetBrains Mono for labels).
+
+- Removed the ticker, match-feed panel, HUD stat strip and numbered steps. The page is now just: kicker, headline, one-line tagline, two CTAs, player chip and a footer line.
+- Palette: default theme `serika` renamed **Midnight Ice** — bg `#080c12`, surface `#101722`, text `#e8f1f5`, sub `#7f8fa3`, accent `#5eead4`, line `#25313d`. All hardcoded amber values in CSS were replaced with cyan equivalents.
+- Fonts: dropped Barlow Condensed; headlines use Space Grotesk, labels keep JetBrains Mono. Applied to arena/results/countdown headings too.
+- **Interactive keyboard background:** a dim keyboard layer and a cyan `kb-lit` layer stacked behind the content. `onPointerMove` on the landing section writes `--mx` / `--my` CSS variables; a radial mask on the lit layer reveals only keys within ~250 px of the cursor. The rest of the keyboard stays nearly invisible. Two screenshots: [landing-v4.png](landing-v4.png) (cursor left) and the equivalent cursor-right capture during verification.
+- Verified in browser: moving the cursor from left to right moved the glow with it; only nearby keys lit up.
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.
