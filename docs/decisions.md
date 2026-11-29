@@ -36,6 +36,7 @@ related:
 | 2026-11-30 | Rebuild landing v3 from **Pinterest esports/gaming design research**: condensed type, single accent, ticker, angled live-feed panel, HUD stat strip | User said v2 still looked like a generic AI-generated site | Keeping the hero + three feature cards layout |
 | 2026-11-30 | Landing v4: **minimal layout, ice/cyan palette, Space Grotesk**, and a cursor-revealed glowing keyboard background | User said v3 was still cluttered and the amber/condensed direction was wrong | Condensed esports poster look with multiple stat strips |
 | 2026-11-30 | Keep the name **TypeArena**; build a line-art keycap+bolt mark for favicon and header | User chose to keep the name but wanted a real logo instead of an emoji/text wordmark | Renaming the product or keeping the keyboard emoji |
+| 2026-11-30 | Landing v5 follows the **Pinterest pin video**: cinematic hero, floating fragments, four feature cards, product mockup | User shared the pin and asked if we could achieve that look | Staying with the single-screen minimal landing |
 
 ## How to add a decision
 

@@ -52,6 +52,26 @@ related:
 | `gh auth login` | Optional CLI login; not needed for browser push | `Logged in to github.com` |
 | `gh repo create ... --push` | Alternative: create + push in one command | Repo URL |
 
+## Land-and-deploy script
+
+`scripts/land-and-deploy.ps1` (Windows/PowerShell) and `scripts/land-and-deploy.sh` (Git Bash) automate the safe land flow:
+
+```powershell
+.\scripts\land-and-deploy.ps1              # merge current feature into main + push
+.\scripts\land-and-deploy.ps1 -Deploy      # also run npm run deploy
+.\scripts\land-and-deploy.ps1 -Feature feat/assets -Deploy
+```
+```bash
+./scripts/land-and-deploy.sh               # merge current feature into main + push
+./scripts/land-and-deploy.sh deploy        # also run npm run deploy
+```
+
+Safety rules baked in:
+- refuses to run on `main`, `master`, `sb-staging` or `sb-prod`
+- refuses if the working tree is dirty
+- never force-pushes; never merges `main` into the feature branch
+- deploy is opt-in (`-Deploy` / `deploy` argument)
+
 ## Docs vault
 
 - Open `D:\Projects\01CRIX\docs` as an Obsidian vault.
