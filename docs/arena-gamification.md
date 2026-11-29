@@ -53,16 +53,16 @@ Loaded in the constructor alongside the `arena` snapshot; `getProfile(accountId,
 
 ## Badges (`src/lib/ranks.ts`)
 
-Names and colours mirror the solo WPM tiers so the two systems look like one game:
+Duolingo-style **leagues** (renamed on 2026-11-30; the solo WPM tiers in `typing.ts` are separate and unchanged). Names and colours are defined once in `src/lib/ranks.ts` and shared by the Worker, header chips, arena and leaderboard:
 
-| Rating | Badge | Icon | Colour |
+| Rating | League | Icon | Colour |
 |---|---|---|---|
-| 0–799 | Rookie | ◇ | `#87909f` |
+| 0–799 | Bronze | ◇ | `#d0874f` |
 | 800–999 | Silver | ◈ | `#cbd5e1` |
 | 1000–1199 | Gold | ★ | `#f5c451` |
-| 1200–1399 | Master | ✦ | `#4fd1c5` |
-| 1400–1599 | Diamond | ◆ | `#a78bfa` |
-| 1600+ | Legend | ♛ | `#ff6b9d` |
+| 1200–1399 | Sapphire | ✦ | `#60a5fa` |
+| 1400–1599 | Ruby | ◆ | `#fb7185` |
+| 1600+ | Diamond | ♛ | `#a78bfa` |
 
 Helpers: `getRank(rating)`, `nextRank(rating)`, `rankProgress(rating)` (0–1 for the progress bar).
 
