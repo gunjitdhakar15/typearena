@@ -17,19 +17,18 @@ related:
 
 ## Must do before calling v1 "done"
 
-1. **Push the pending change.** README rewrite, `docs/demo.png`, `.gitignore` (`server/`) and the socket error-text fix were written locally on 2026-11-29 but not committed/pushed at the time of writing.
-   ```powershell
-   git add README.md docs src/lib/multiplayer.ts .gitignore
-   git commit -m "docs: refresh README with demo, add OKF vault, fix socket error text"
-   git push
-   ```
-2. **Confirm Workers Builds is connected** to `gunjitdhakar15/typearena` (branch `main`, build `npm run build`, deploy `npx wrangler deploy`). If not, a push updates GitHub but not the live site.
+1. ~~Push the README/docs/error-text change~~ **DONE** — Gunjit pushed it as commit `5290ada` on `main`.
+2. **Ship the arena gamification work.** It is written and locally verified on branch `feat/Arena` but not committed or deployed yet. Commit, push, then either let Workers Builds deploy or run `npm run deploy`.
+3. **Confirm Workers Builds is connected** to `gunjitdhakar15/typearena` (branch `main`, build `npm run build`, deploy `npx wrangler deploy`). If not, a push updates GitHub but not the live site.
 3. **Delete the old secondary deployment** at `typearena.claimed.workers.dev` once the main site is confirmed good. Dashboard: switch account to `kento.nanamiii@protonmail.com` → Workers & Pages → typearena → Settings → Delete Worker. Or log Wrangler into it and run `npx wrangler delete`.
 4. **Decide on a custom domain** for the main account (e.g. `arena.<domain>`). Not required to share the workers.dev URL.
 
 ## Product / engineering follow-ups
 
-- **Anti-cheat:** scores are computed client-side; add server-side validation before any ranked/competitive mode.
+- **Optional login:** Gmail / email / GitHub sign-in is still not implemented. Guest profiles work; the profile is keyed by `accountId`, so login can replace it later. Needs OAuth app credentials (client ID/secret) and Wrangler secrets. Email magic link also needs an email provider choice.
+- **Private rooms:** user said this is a separate task — decide whether they stay unrated groups or become 1v1 with invites, and whether they affect keys/rating.
+- **Cross-device profiles:** guest identity is per browser; real login would fix this.
+- **Anti-cheat:** scores are computed client-side; the Worker now clamps WPM/accuracy, but full server-authoritative scoring is still needed before serious ranked play.
 - **Scaling:** the single global Durable Object will need sharding if traffic grows; monitor duration/requests on the free tier.
 - **Persistence:** results and settings are local `localStorage` only; no cloud leaderboard yet.
 - **UX feedback:** compare against Matiks / typer.io again after real users try it; iterate on visual polish.
