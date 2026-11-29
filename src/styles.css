@@ -823,3 +823,115 @@ kbd {
   .home-screen { padding: 0 16px 60px; }
   .mock-lane { grid-template-columns: 20px 50px 1fr 50px; }
 }
+
+/* ---------- landing v6: brutalist editorial ---------- */
+.home-screen {
+  display: grid; grid-template-rows: auto 1fr auto;
+  min-height: calc(100vh - 60px); padding: 0; overflow: hidden;
+}
+.home-screen::before, .keyboard-bg, .float-fragments { display: none !important; }
+
+.brut-top {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 30px;
+  padding: 13px 28px; border-bottom: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace; font-size: 10px;
+  letter-spacing: .12em; color: var(--sub); text-transform: uppercase;
+}
+.brut-top span:first-child { color: var(--accent); }
+
+.brut-main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, .65fr); min-height: 0; }
+.brut-left {
+  padding: clamp(36px, 6vh, 80px) 28px 36px 40px;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.brut-kicker { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .14em; color: var(--sub); }
+.brut-title {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  font-size: clamp(72px, 10vw, 152px); line-height: .82;
+  letter-spacing: -.06em; margin: 28px 0 30px; text-transform: uppercase;
+}
+.brut-title span { display: block; }
+.brut-title .solid { align-self: flex-start; background: var(--accent); color: var(--bg); padding: 0 12px; }
+.brut-copy { max-width: 520px; font-size: 14px; line-height: 1.65; color: var(--sub); }
+.brut-profile {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--sub);
+}
+.brut-profile strong { color: var(--text); font-size: 15px; }
+.brut-profile button {
+  margin-left: auto; background: none; border: 1px solid var(--line);
+  padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--sub);
+}
+.brut-profile button:hover { border-color: var(--accent); color: var(--accent); }
+
+.brut-right {
+  padding: clamp(36px, 6vh, 80px) 40px 36px 28px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.brut-panel-head {
+  border-bottom: 1px solid var(--accent); padding-bottom: 14px; margin-bottom: 14px;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; color: var(--accent);
+}
+.brut-row {
+  display: grid; grid-template-columns: 1fr 44px 1.4fr; gap: 14px; align-items: center;
+  padding: 15px 0; border-bottom: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 11px;
+}
+.brut-head { color: var(--sub); font-size: 9px; letter-spacing: .1em; padding: 0 0 10px; }
+.brut-row strong { font-size: 14px; }
+.brut-bar { height: 8px; border: 1px solid var(--line); }
+.brut-bar i { display: block; height: 100%; background: var(--accent); }
+.brut-bar.rival i { background: var(--sub); }
+.brut-note { margin-top: auto; padding-top: 30px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .1em; color: var(--sub); }
+
+.brut-actions { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.brut-actions button {
+  display: flex; align-items: center; gap: 12px;
+  padding: 20px 28px; background: none; border: 0; border-right: 1px solid var(--line);
+  text-align: left; font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--text);
+}
+.brut-actions button:last-child { border-right: 0; }
+.brut-actions button span { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 400; color: var(--sub); }
+.brut-actions button em { margin-left: auto; font-style: normal; }
+.brut-actions button:hover { background: var(--accent); color: var(--bg); }
+.brut-actions button:hover span { color: var(--bg); }
+
+@media (max-width: 900px) {
+  .brut-main { grid-template-columns: 1fr; }
+  .brut-left { border-right: 0; border-bottom: 1px solid var(--line); padding: 40px 24px; }
+  .brut-right { padding: 40px 24px; }
+}
+@media (max-width: 640px) {
+  .brut-top { grid-template-columns: 1fr; gap: 8px; padding: 12px 18px; }
+  .brut-title { font-size: 60px; }
+  .brut-actions { grid-template-columns: 1fr; }
+  .brut-actions button { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 18px; }
+  .brut-actions button:last-child { border-bottom: 0; }
+}
+
+/* ---------- landing v6 fix: full-width grid, one-screen fit ---------- */
+.home-screen { grid-template-columns: 1fr; justify-items: stretch; align-items: stretch; place-items: stretch; }
+.main:has(.home-screen) { padding-bottom: 0; }
+.brut-main { min-height: 0; }
+.brut-left, .brut-right { min-height: 0; }
+.brut-top { padding: 10px 28px; }
+.brut-left { padding: clamp(20px, 3vh, 44px) 28px clamp(20px, 3vh, 44px) 40px; }
+.brut-right { padding: clamp(20px, 3vh, 44px) 40px clamp(20px, 3vh, 44px) 28px; }
+.brut-title { font-size: clamp(48px, 5.6vw, 88px); margin: 18px 0 20px; }
+.brut-copy { font-size: 13px; }
+.brut-profile { margin-top: 24px; padding-top: 14px; }
+.brut-panel-head { margin-bottom: 8px; padding-bottom: 10px; }
+.brut-row { padding: 10px 0; }
+.brut-note { padding-top: 18px; }
+.brut-actions button { padding: 16px 28px; }
+
+@media (max-width: 900px) {
+  .brut-left { padding: 30px 24px; }
+  .brut-right { padding: 30px 24px; }
+}
+@media (max-width: 640px) {
+  .brut-title { font-size: 52px; }
+  .brut-top { padding: 10px 18px; }
+  .brut-actions button { padding: 14px 18px; }
+}

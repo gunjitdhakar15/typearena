@@ -37,6 +37,7 @@ related:
 | 2026-11-30 | Landing v4: **minimal layout, ice/cyan palette, Space Grotesk**, and a cursor-revealed glowing keyboard background | User said v3 was still cluttered and the amber/condensed direction was wrong | Condensed esports poster look with multiple stat strips |
 | 2026-11-30 | Keep the name **TypeArena**; build a line-art keycap+bolt mark for favicon and header | User chose to keep the name but wanted a real logo instead of an emoji/text wordmark | Renaming the product or keeping the keyboard emoji |
 | 2026-11-30 | Landing v5 follows the **Pinterest pin video**: cinematic hero, floating fragments, four feature cards, product mockup | User shared the pin and asked if we could achieve that look | Staying with the single-screen minimal landing |
+| 2026-11-30 | Landing v6: **brutalist editorial, single full-screen, flat/hard-edged**, no glow | User called v5 glowing AI slop with bad alignment and not full page | Keeping the cinematic glowing scroll page |
 
 ## How to add a decision
 

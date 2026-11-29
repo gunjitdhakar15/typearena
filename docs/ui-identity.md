@@ -92,6 +92,22 @@ Gunjit said v3 was still cluttered and the color/font were wrong. He chose **ice
 - **Interactive keyboard background:** a dim keyboard layer and a cyan `kb-lit` layer stacked behind the content. `onPointerMove` on the landing section writes `--mx` / `--my` CSS variables; a radial mask on the lit layer reveals only keys within ~250 px of the cursor. The rest of the keyboard stays nearly invisible. Two screenshots: [landing-v4.png](landing-v4.png) (cursor left) and the equivalent cursor-right capture during verification.
 - Verified in browser: moving the cursor from left to right moved the glow with it; only nearby keys lit up.
 
+## Landing v6 — brutalist editorial
+
+Gunjit said v5 was still "glowing AI slop", not full page, with bad button alignment. He chose a **brutalist editorial** direction.
+
+- Single full-screen view: top strip → two-column asymmetric main → three-cell action bar. No scroll sections.
+- Flat: no glow, blur, gradients, rounded pills or floating animations. Hard 1px borders, sharp corners, solid cyan block behind `RANK.`.
+- Typography: Space Grotesk display (left-aligned), JetBrains Mono labels.
+- Left column = premise + headline + profile; right column = a flat live-match table; bottom = three equal-width action buttons (`SOLO SPRINT`, `ENTER ARENA`, `VIEW RANKS`).
+
+Bugs found and fixed during browser verification:
+1. An old `place-items: center` on `.home-screen` made every grid item auto-width and centered — buttons and panels were misaligned. Overrode with `place-items: stretch` plus `grid-template-columns: 1fr`.
+2. `.main` had 60px bottom padding on the home route, making the page taller than the viewport and hiding the header when scrolled. Overrode with `.main:has(.home-screen) { padding-bottom: 0; }`.
+3. Headline was too large for one screen; reduced to `clamp(48px, 5.6vw, 88px)` and tightened paddings.
+
+Final browser metrics: viewport 1266×672, landing screen 1124×612 at y=60, `scrollHeight` 672, `scrollY` 0 — exactly one screen. See [landing-v6.png](landing-v6.png).
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.
