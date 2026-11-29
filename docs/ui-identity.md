@@ -134,6 +134,16 @@ Gunjit asked for the ranks screen to be more like Duolingo. He chose **League la
 
 `npm run build` passed and the panel was visually checked in the browser.
 
+## Ranks v3 — visual badges, fewer words
+
+Gunjit: "make it less words more visual or assets." Branch `feat/ranks-visual`.
+
+- Added `src/components/LeagueBadge.tsx`: real SVG artwork per league — a ribboned medal for Bronze/Silver/Gold, a faceted gem for Sapphire/Ruby/Diamond. Colors come from the shared `RANKS` data.
+- Rewrote `src/components/Profile.tsx` around the badges: large current badge + rating, a small next-league badge, a badge-only ladder, icon+number stat cells, and a leaderboard of badge + name + rating rows.
+- Removed the long "Sign-in…" note, the "CURRENT LEAGUE" caption, threshold labels, W/L column and rank-name column from the leaderboard. See [league-visual.png](league-visual.png).
+
+`npm run build` passed; 8 badge SVGs rendered in the browser check.
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.
