@@ -216,7 +216,7 @@ export function TypingTest({
     <section className={`test-screen ${locked ? 'is-locked' : ''}`}>
       <div className={`test-stage ${locked ? 'arena-stage' : ''}`}>
         <div className="stage-head">
-          <span className="section-kicker">{locked ? '// ARENA RACE' : '// SOLO SPRINT'}</span>
+          <span className="section-kicker">{locked ? 'ARENA RACE' : 'SOLO SPRINT'}</span>
           <span className="stage-mode">{modeLabel}</span>
         </div>
 

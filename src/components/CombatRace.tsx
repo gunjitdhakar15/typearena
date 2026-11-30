@@ -20,7 +20,7 @@ export function CombatRace({ room, playerId }: Props) {
   return (
     <div className="combat-race">
       <div className="combat-head">
-        <span className="section-kicker">// LIVE RACE</span>
+        <span className="section-kicker">LIVE RACE</span>
         <span className="combat-room">{room.code}</span>
       </div>
       <div className="lanes">

@@ -27,7 +27,7 @@ export function Results({ result, personalBest, onRestart, onHome }: SoloProps) 
   return (
     <section className="results-screen game-card">
       <div className="results-head">
-        <span className="section-kicker">// RESULT</span>
+        <span className="section-kicker">RESULT</span>
         {personalBest && <span className="pb-badge">PERSONAL BEST</span>}
       </div>
 
@@ -78,7 +78,7 @@ export function RoomResults({ room, playerId, onRematch, onLeave }: RoomProps) {
   return (
     <section className="room-results game-card">
       <div className="room-results-head">
-        <span className="section-kicker">// RACE COMPLETE</span>
+        <span className="section-kicker">RACE COMPLETE</span>
         <h1>{rank?.place === 1 ? 'YOU WON' : rank ? `YOU FINISHED #${rank.place}` : 'RACE OVER'}</h1>
         {winner && <p>{winner.name} topped the board at {winner.wpm} WPM.</p>}
       </div>

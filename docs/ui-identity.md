@@ -144,6 +144,26 @@ Gunjit: "make it less words more visual or assets." Branch `feat/ranks-visual`.
 
 `npm run build` passed; 8 badge SVGs rendered in the browser check.
 
+## iOS clean theme (2026-11-30)
+
+Gunjit pointed at the `// MULTIPLAYER` label and asked to change the slash, use a different font everywhere, bring back the keyboard, and make the colors clean like an iOS app. He chose light iOS, a small blue dot, and Inter.
+
+- Palette: background `#f2f2f7`, surface `#ffffff`, text `#1c1c1e`, secondary `#8e8e93`, accent iOS blue `#007aff`, separators `#e5e5ea`. Default theme renamed `iOS Light` in `src/lib/themes.ts`; `index.html` theme-color updated.
+- Font: **Inter** loaded from Google Fonts and used everywhere (replaced JetBrains Mono and Space Grotesk in `src/styles.css`).
+- Labels: `// ` prefix removed from all section kickers; a small blue dot is drawn with `::before` on section labels, panel heads and command palette head. Example: `• MULTIPLAYER`.
+- Keyboard: restored on the landing page — a dim keyboard layer plus a blue lit layer revealed through a radial mask following `--mx` / `--my` on pointer move. See [ios-home.png](ios-home.png) and [ios-arena.png](ios-arena.png).
+- Verified in browser: body background `rgb(242,242,247)`, text `rgb(28,28,30)`, font `Inter, system-ui, sans-serif`, dot rendered, glow coordinates tracked the cursor from left to right. `npm run build` passed.
+
+## iOS clean (2026-12-01)
+
+Gunjit asked to change the slash labels, use a different font site-wide, bring back the keyboard and make the colors clean like an iOS app. Branch `feat/ios-clean`. He chose: light iOS palette, small blue dot labels, Inter font.
+
+- Palette now `#f2f2f7` background, `#ffffff` surfaces, `#1c1c1e` text, `#8e8e93` secondary, `#007aff` accent, `#e5e5ea` lines. Default theme `serika` renamed **iOS Light** in `src/lib/themes.ts`; `index.html` theme-color updated.
+- All `@font-face` links replaced with **Inter**; every `JetBrains Mono` / `Space Grotesk` / `DM Sans` declaration in CSS swapped to Inter.
+- Removed the `// ` prefix from every section label across components; added a small accent dot via `::before` on section-kicker, brut-kicker, brut-top and panel heads.
+- Keyboard background restored on the landing page: dim layer + blue lit layer revealed by a radial mask driven by `--mx` / `--my` from `onPointerMove`. See [ios-home.png](ios-home.png) and [ios-arena.png](ios-arena.png).
+- Browser check: body background `rgb(242,242,247)`, text `rgb(28,28,30)`, font `Inter, system-ui, sans-serif`, arena label `MULTIPLAYER` with a visible dot, glow coordinates changed with cursor position. `npm run build` passed.
+
 ## Status
 
 - Verified in browser at `http://127.0.0.1:5174` on 2026-11-29 — landing and solo stage compared visually.

@@ -24,7 +24,7 @@ export function ProfilePanel({ profile, leaderboard, onClose }: Props) {
     <div className="overlay profile-overlay" onClick={onClose}>
       <section className="profile-panel" onClick={(e) => e.stopPropagation()}>
         <div className="profile-head">
-          <span className="section-kicker">// LEAGUES</span>
+          <span className="section-kicker">LEAGUES</span>
           <button onClick={onClose} aria-label="Close">✕</button>
         </div>
 
@@ -70,7 +70,7 @@ export function ProfilePanel({ profile, leaderboard, onClose }: Props) {
           <div><span>%</span><strong>{winRate}</strong></div>
         </div>
 
-        <div className="profile-head leaderboard-head"><span className="section-kicker">// TOP 10</span></div>
+        <div className="profile-head leaderboard-head"><span className="section-kicker">TOP 10</span></div>
         <div className="visual-board">
           {leaderboard.length === 0 && <div className="leaderboard-empty">No rated races yet.</div>}
           {leaderboard.map((entry, i) => {

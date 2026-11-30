@@ -30,7 +30,7 @@ export function ArenaMenu({
     <section className="arena-menu">
       <button className="back-link" onClick={onBack}>← TEST</button>
       <div className="arena-title">
-        <span className="section-kicker">// MULTIPLAYER</span>
+        <span className="section-kicker">MULTIPLAYER</span>
         <h1>ARENA</h1>
         <p>Race real people. Same words, one winner.</p>
       </div>
@@ -70,7 +70,7 @@ export function ArenaMenu({
 
       {openMatches.length > 0 && (
         <div className="arena-open">
-          <span className="section-kicker">// OPEN MATCHES</span>
+          <span className="section-kicker">OPEN MATCHES</span>
           {openMatches.map((match) => {
             const matchRank = getRank(match.rating)
             return (
@@ -96,7 +96,7 @@ type SearchingProps = {
 export function Searching({ onCancel, rating }: SearchingProps) {
   return (
     <section className="searching-screen">
-      <span className="section-kicker">// MATCHMAKING</span>
+      <span className="section-kicker">MATCHMAKING</span>
       <h2>FINDING A RACER</h2>
       <p>Looking near {rating} rating. The range widens as you wait.</p>
       <div className="searching-bar"><i /></div>
@@ -120,7 +120,7 @@ export function RoomLobby({ room, playerId, onReady, onLeave }: LobbyProps) {
     <section className="room-lobby">
       <div className="room-top">
         <button className="back-link" onClick={onLeave}>← LEAVE</button>
-        <span className="section-kicker">{room.mode === 'private' ? '// PRIVATE ROOM' : '// 1V1 MATCH'}</span>
+        <span className="section-kicker">{room.mode === 'private' ? 'PRIVATE ROOM' : '1V1 MATCH'}</span>
       </div>
 
       <div className="room-code-block">
