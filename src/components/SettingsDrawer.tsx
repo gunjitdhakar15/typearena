@@ -17,7 +17,7 @@ export function SettingsDrawer({ settings, onChange, theme, onTheme, onClose }: 
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-head">
           <div>
-            <span className="section-kicker">// PREFERENCES</span>
+            <span className="section-kicker">PREFERENCES</span>
             <h2>Settings</h2>
           </div>
           <button className="icon-btn" onClick={onClose}>✕</button>

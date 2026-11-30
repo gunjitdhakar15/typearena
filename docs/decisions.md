@@ -39,6 +39,7 @@ related:
 | 2026-11-30 | Landing v5 follows the **Pinterest pin video**: cinematic hero, floating fragments, four feature cards, product mockup | User shared the pin and asked if we could achieve that look | Staying with the single-screen minimal landing |
 | 2026-11-30 | Landing v6: **brutalist editorial, single full-screen, flat/hard-edged**, no glow | User called v5 glowing AI slop with bad alignment and not full page | Keeping the cinematic glowing scroll page |
 | 2026-11-30 | Ranks v2: **Duolingo-style leagues** (Bronze→Diamond) with a visible ladder, playful colors on a dark base | User asked for a more game-like ranks screen | Keeping the plain Rookie→Legend badge list |
+| 2026-11-30 | Global theme: **light iOS palette + Inter everywhere**, replace `//` labels with a blue dot, restore cursor keyboard | User asked for a clean iOS-app look and a different font | Keeping the dark brutalist theme and `//` prefixes |
 
 ## How to add a decision
 

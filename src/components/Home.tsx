@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import type { PointerEvent } from 'react'
 import type { LeaderboardEntry, Profile } from '../lib/multiplayer'
 import { getRank } from '../lib/ranks'
 import { START_RATING } from '../lib/rating'
@@ -10,14 +12,50 @@ type Props = {
   onLeaderboard: () => void
 }
 
+const ROWS = [
+  ['esc', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', '⌫'],
+  ['tab', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', '[', ']', '\\'],
+  ['caps', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', ';', "'", 'enter'],
+  ['shift', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.', '/', 'shift'],
+  ['ctrl', 'alt', 'cmd', '', 'space', '', 'cmd', 'alt', 'fn'],
+]
+
+function KeyboardRows() {
+  return (
+    <div className="kb-rows">
+      {ROWS.map((row, i) => (
+        <div className="kb-row" key={i}>
+          {row.map((key, j) => (
+            <span key={j} className={`kb-key ${key.length > 1 ? 'kb-wide' : ''}`}>{key}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export function Home({ profile, leaderboard, onSolo, onArena, onLeaderboard }: Props) {
+  const stageRef = useRef<HTMLElement>(null)
   const rank = getRank(profile?.rating ?? START_RATING)
   const leader = leaderboard[0]
 
+  const moveGlow = (event: PointerEvent<HTMLElement>) => {
+    const el = stageRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+    el.style.setProperty('--my', `${event.clientY - rect.top}px`)
+  }
+
   return (
-    <section className="home-screen">
+    <section className="home-screen" ref={stageRef} onPointerMove={moveGlow}>
+      <div className="keyboard-bg" aria-hidden="true">
+        <div className="kb-layer kb-dim"><KeyboardRows /></div>
+        <div className="kb-layer kb-lit"><KeyboardRows /></div>
+      </div>
+
       <div className="brut-top">
-        <span>// TYPEARENA</span>
+        <span>TYPEARENA</span>
         <span>SEASON 01 — OPEN ARENA</span>
         <span>{leader ? `LEADER ${leader.name} ${leader.rating}` : 'BOARD EMPTY'}</span>
       </div>
@@ -41,7 +79,7 @@ export function Home({ profile, leaderboard, onSolo, onArena, onLeaderboard }: P
         </div>
 
         <div className="brut-right">
-          <div className="brut-panel-head">LIVE MATCH // ROOM 4XK9P</div>
+          <div className="brut-panel-head">LIVE MATCH · ROOM 4XK9P</div>
           <div className="brut-row brut-head">
             <span>RACER</span><span>WPM</span><span>PROGRESS</span>
           </div>

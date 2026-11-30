@@ -14,7 +14,7 @@ export function History({ results, onClose }: Props) {
       <aside className="drawer history-drawer" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-head">
           <div>
-            <span className="section-kicker">// YOUR RECORDS</span>
+            <span className="section-kicker">YOUR RECORDS</span>
             <h2>History</h2>
           </div>
           <button className="icon-btn" onClick={onClose}>✕</button>
